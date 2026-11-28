@@ -12,9 +12,7 @@ import school.faang.user_service.mapper.UserMapper;
 import school.faang.user_service.repository.SubscriptionRepository;
 import school.faang.user_service.validator.subscription.UserSubscriptionValidator;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 @Slf4j
@@ -85,10 +83,12 @@ public class UserSubscriptionServiceImpl implements UserSubscriptionService {
         if (pattern == null || pattern.isBlank()) return true; //filter berilmagan hamma o'tadi
         return user.getUsername().toLowerCase().contains(pattern.toLowerCase());
     }
+
     private boolean matchesPhone(User user, String pattern) {
         if (pattern == null || pattern.isBlank()) return true;
         return user.getPhone().toLowerCase().contains(pattern.toLowerCase());
     }
+
     private boolean matchesExperience(User user, Integer min, Integer max) {
         if (min == null && max == null) return true;
         Integer experience = user.getExperience();

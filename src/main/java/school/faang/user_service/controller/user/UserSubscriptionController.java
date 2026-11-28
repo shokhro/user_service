@@ -53,7 +53,7 @@ public class UserSubscriptionController {
     public ResponseEntity<List<UserDto>> getFollowers(
             @PathVariable long userId,
             @ModelAttribute UserFilterDto filterDto
-            ) {
+    ) {
         List<UserDto> followers = userSubscriptionService.getFollowers(userId, filterDto);
         return ResponseEntity.status(HttpStatus.OK).body(followers);
     }
